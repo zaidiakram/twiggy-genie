@@ -105,3 +105,35 @@ from the search text. The run above includes that fix. LLM answers vary, so anot
 - The MCP library's DNS rebinding check is off: it protects local servers, and this one
   is public and needs a bearer token.
 - The free LLM tier has rate limits, so a reply can be slow or ask you to try again.
+
+## Test login
+
+Web app: https://twiggy-genie-six-sigma.vercel.app (demo account, test data only)
+
+- Email: `twiggy.demo@example.com`
+- Password: `TwiggyDemo@2026`
+- Profile: vegetarian, peanut allergy, budget Rs 500, Bengaluru
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| M1 Auth and profile | Done |
+| M2 Commerce API and order simulator | Done |
+| M3 MCP server, 8 tools | Done |
+| M4 Genie agent | Done |
+| M5 Guardrails in code | Done |
+| M6 Evals | Done, 30 intents |
+| G1 Streaming and tool trace | Done |
+| G2 Preference memory | Not done |
+| G3 Live tracking over SSE or WebSocket | Not done, the page checks order status every 10 s |
+| Bonus features | Not done |
+
+## AI usage log
+
+I built this with an AI assistant (Claude).
+
+| Date | AI did | I did |
+|---|---|---|
+| 25 Dec | Planned the structure, wrote the backend, MCP server, agent and web app code | Ran the code, set up GitHub, Neon, Vercel and the Gemini key, tested each step and reported errors |
+| 25-26 Dec | Helped fix errors, wrote evals, tests and docs | Ran evals and tests, deployed and checked the live app |

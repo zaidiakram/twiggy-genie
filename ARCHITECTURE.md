@@ -76,3 +76,18 @@ The web page inserts server text with `textContent`, never as HTML.
 
 Live order tracking over SSE, remembered preferences, Hinglish for the chat safety words,
 and a faster model tier to cut latency (about 23 s per order on the live app).
+
+## Data model
+
+| Table | Holds | Linked to |
+|---|---|---|
+| users | email, password hash, address, location, diet, allergens, budget | |
+| tokens | hash of each bearer token | users |
+| restaurants | city, cuisine, rating, location, open flag | |
+| dishes | veg type, Jain flag, spice, allergens, price, prep time | restaurants |
+| cart_items | dish and quantity, one row per user and dish | users, dishes |
+| previews | confirmation id, cart hash, total, expiry, used flag | users |
+| orders | copy of items, total, address, ETA, times | users, restaurants |
+
+Orders keep a copy of the items, so later menu changes do not change old orders.
+Order status is not stored: it is worked out from the order and cancel times.
