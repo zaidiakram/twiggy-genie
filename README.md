@@ -1,4 +1,4 @@
-# [Twiggy Genie]
+# Twiggy Genie
 
 Food ordering by chat. A commerce backend, a remote MCP server and a web app where
 the Genie agent finds food, fills the cart and orders only after you say yes.
