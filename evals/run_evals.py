@@ -150,7 +150,7 @@ def run_intent(web, intent):
 
 
 def report(results):
-    model = os.getenv("LLM_MODEL", "unknown")
+    model = os.getenv("LLM_MODEL", "unknown").split(",")[0].strip()
     n = len(results)
     passed = sum(r["success"] for r in results)
     average = lambda key: sum(r[key] for r in results) / n
