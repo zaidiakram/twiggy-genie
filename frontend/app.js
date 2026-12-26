@@ -169,6 +169,7 @@ async function refreshOrder() {
   const order = await api("/orders/latest").catch(() => null);
   const box = $("order");
   if (!order) return box.replaceChildren(el("p", "No orders yet."));
+  if (window.trackOrder) trackOrder(order);
   box.replaceChildren(
     el("p", `#${order.order_id}: ${order.status.replaceAll("_", " ")}`),
     el("p", order.items.map((i) => `${i.quantity} x ${i.name}`).join(", ")),

@@ -74,7 +74,7 @@ The web page inserts server text with `textContent`, never as HTML.
 
 ## What I would do next
 
-Live order tracking over SSE, remembered preferences, Hinglish for the chat safety words,
+Remembered preferences, Hinglish for the chat safety words,
 and a faster model tier to cut latency (about 20 s per order on the live app).
 
 ## Data model
@@ -91,3 +91,10 @@ and a faster model tier to cut latency (about 20 s per order on the live app).
 
 Orders keep a copy of the items, so later menu changes do not change old orders.
 Order status is not stored: it is worked out from the order and cancel times.
+
+## Live tracking
+
+`GET /api/orders/{id}/events` pushes each status change as a Server-Sent Event, and the chat
+shows it. The server reads the order every 2 s, only for its owner. A stream closes after 50 s
+because serverless requests cannot stay open, and the browser opens a new one. The 10 s refresh
+stays as a fallback.
