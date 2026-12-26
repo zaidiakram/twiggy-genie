@@ -30,3 +30,52 @@ class LoginIn(BaseModel):
 
 class TokenOut(BaseModel):
     token: str
+
+
+class DishOut(BaseModel):
+    dish_id: str
+    name: str
+    price: int
+    veg_type: str
+    jain_friendly: bool
+    spice_level: int
+    allergens: list[str]
+    rating: float
+    eta_minutes: int
+    blocked_reason: str | None = None  # why this user cannot order it
+
+
+class RestaurantOut(BaseModel):
+    restaurant_id: str
+    name: str
+    cuisine: str
+    rating: float
+    is_open: bool
+    open_hours: str
+    dishes: list[DishOut]
+
+
+class SearchOut(BaseModel):
+    restaurants: list[RestaurantOut]
+
+
+class CartLine(BaseModel):
+    dish_id: str
+    name: str
+    price: int
+    quantity: int
+    line_total: int
+
+
+class CartOut(BaseModel):
+    restaurant_id: str | None
+    restaurant_name: str | None
+    items: list[CartLine]
+    total: int
+    eta_minutes: int | None
+    needs_extra_confirmation: bool
+
+
+class CartChange(BaseModel):
+    dish_id: str
+    quantity: int = Field(default=1, ge=-50, le=50)
