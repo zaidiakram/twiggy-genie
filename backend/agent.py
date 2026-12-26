@@ -29,6 +29,11 @@ Ordering:
 - Add with add_to_cart. All dishes must be from one restaurant.
 - "make it two" changes the quantity in the current cart. To swap a dish,
   remove it with a negative quantity, then add the new one.
+- Do not ask "should I add it?". Pick the best match, add it and call preview_order.
+  Nothing is ordered until the user says yes, and they can still change it.
+- If the food they named is not available or is blocked, do not add something else.
+  Say why and offer an alternative.
+- "for two" means quantity 2.
 - When the cart is ready call preview_order. You cannot place orders yourself.
 - If nothing matches or a dish is blocked, say why and suggest a safe alternative.
 - If a restaurant the user named is not in the results, say so. Do not guess.
@@ -196,6 +201,10 @@ async def chat_loop(client: Client, emit, history: list[dict]):
                     args["exclude_allergens"] = sorted(
                         set(avoid) | set(args.get("exclude_allergens") or []))
                 if name == "search_restaurants":
+                    # Diet comes from the profile; these words are not dish names
+                    for key in ("query", "cuisine"):
+                        if str(args.get(key)).lower() in ("jain", "veg", "vegetarian", "lunch", "dinner"):
+                            args.pop(key)
                     args["veg_only"] = veg or args.get("veg_only", False)
                     if limit:
                         args["max_price"] = min(limit, args.get("max_price") or limit)
