@@ -71,25 +71,25 @@ python -m evals.run_evals --limit 30     # app must be running on localhost:8000
 The script runs the sample intents end to end and checks the real cart and order,
 not the model's words. Details are in `evals/report.md` and `evals/results.json`.
 
-Latest run, gemini-3.5-flash-lite, 30 intents:
+Latest run on the live app, gemini-3.5-flash-lite, 30 intents:
 
 | Metric | Result |
 |---|---|
-| Task success | 29/30 (97%) |
+| Task success | 30/30 (100%) |
 | Constraint violations | 0 |
-| Avg tool calls per intent | 4.8 |
-| Avg latency per intent | 15.4 s |
-| Avg tokens per intent (input / output) | 5328 / 69 |
-| Avg cost per intent at list price | $0.00177 |
+| Avg tool calls per intent | 4.5 |
+| Avg latency per intent | 22.8 s |
+| Avg tokens per intent (input / output) | 5033 / 60 |
+| Avg cost per intent at list price | $0.00166 |
 
 For 4 intents (5, 15, 20, 29) the dataset has no matching food in that city, so success
 means saying so and ordering nothing.
 
 The first run passed 24/30. Four failures were the eval expecting food that does not exist
 in that city. In two (9 and 16) the agent asked "should I add it?" instead of adding the
-dish and showing the preview, so its instructions were changed. The one failure left
+dish and showing the preview, so its instructions were changed. The second run passed 29/30: one intent
 (2, "light jain lunch") said nothing was available; code now drops diet and meal words
-from the search text. That fix came after the run shown above.
+from the search text. The run above includes that fix. LLM answers vary, so another run can differ a little.
 
 ## Choices and limits
 

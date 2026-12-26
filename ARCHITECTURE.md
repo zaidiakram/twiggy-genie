@@ -75,4 +75,4 @@ The web page inserts server text with `textContent`, never as HTML.
 ## What I would do next
 
 Live order tracking over SSE, remembered preferences, Hinglish for the chat safety words,
-and a faster model tier to cut latency (about 15 s per order now).
+and a faster model tier to cut latency (about 23 s per order on the live app).
