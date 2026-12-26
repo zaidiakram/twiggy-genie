@@ -281,6 +281,7 @@ async function send(text) {
     history.push({ role: "assistant", content: (reply || "Done.").slice(0, 4000) });
   }
   $("yes").hidden = !pending;
+  if (window.speakReply) speakReply(reply);
   setBusy(false);
   refreshCart();
   refreshOrder();

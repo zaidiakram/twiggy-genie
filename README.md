@@ -127,7 +127,8 @@ Web app: https://twiggy-genie-six-sigma.vercel.app (demo account, test data only
 | G1 Streaming and tool trace | Done |
 | G2 Preference memory | Not done |
 | G3 Live tracking over SSE or WebSocket | Not done, the page checks order status every 10 s |
-| Bonus features | Not done |
+| Bonus: Voice ordering (speech in and out) | Done |
+| Other bonus features | Not done |
 
 ## AI usage log
 
@@ -137,3 +138,8 @@ I built this with an AI assistant (Claude).
 |---|---|---|
 | 25 Dec | Planned the structure, wrote the backend, MCP server, agent and web app code | Ran the code, set up GitHub, Neon, Vercel and the Gemini key, tested each step and reported errors |
 | 25-26 Dec | Helped fix errors, wrote evals, tests and docs | Ran evals and tests, deployed and checked the live app |
+| 26 Dec | Wrote the voice ordering code | Tested it with a real microphone, reported the cut-off sentence bug, checked the fix |
+
+## Voice ordering
+
+Press **Speak**, talk, then pause. Genie reads the reply aloud. Spoken text goes through the same chat route and guardrails as typed text. It uses the browser's speech features, so it needs a supporting browser such as Chrome.
