@@ -1,6 +1,6 @@
 from math import asin, cos, radians, sin, sqrt
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from backend.guardrails import GuardrailError, block_reason
@@ -75,7 +75,7 @@ def search_restaurants(
         .where(Restaurant.city == user.city, Restaurant.is_open.is_(True))
     )
     if query:
-        sql = sql.where(Dish.name.icontains(query, autoescape=True))
+        sql = sql.where(or_(Dish.name.icontains(query, autoescape=True), Restaurant.name.icontains(query, autoescape=True)))
     if cuisine:
         sql = sql.where(Restaurant.cuisine.ilike(cuisine))
     if veg_only:

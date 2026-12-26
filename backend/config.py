@@ -14,3 +14,11 @@ def database_url() -> str:
     if url.startswith("postgresql://"):
         url = url.replace("postgresql://", "postgresql+psycopg://", 1)
     return url
+
+
+def llm_setting(name: str) -> str:
+    """LLM_API_KEY, LLM_BASE_URL or LLM_MODEL."""
+    value = os.getenv(name, "").strip()
+    if not value:
+        raise RuntimeError(f"{name} is missing. Add it to .env or Vercel settings.")
+    return value

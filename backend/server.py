@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.routing import Route
 
-from backend.api import account, commerce
+from backend.api import account, chat, commerce
 from backend.guardrails import GuardrailError
 from backend.mcp_server import mcp, mcp_endpoint
 
@@ -25,6 +25,7 @@ app = FastAPI(title="Twiggy Genie", lifespan=lifespan)
 app.router.routes.append(Route("/mcp", endpoint=mcp_endpoint))
 app.include_router(account.router)
 app.include_router(commerce.router)
+app.include_router(chat.router)
 
 
 # A broken safety rule becomes a clear 400 response
