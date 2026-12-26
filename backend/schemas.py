@@ -79,3 +79,30 @@ class CartOut(BaseModel):
 class CartChange(BaseModel):
     dish_id: str
     quantity: int = Field(default=1, ge=-50, le=50)
+
+
+class PreviewOut(BaseModel):
+    confirmation_id: str
+    restaurant_name: str
+    items: list[CartLine]
+    total: int
+    address: str
+    eta_minutes: int
+    expires_in_minutes: int
+    needs_extra_confirmation: bool
+    over_budget: bool
+
+
+class PlaceIn(BaseModel):
+    confirmation_id: str
+    confirm_large_order: bool = False
+
+
+class OrderOut(BaseModel):
+    order_id: int
+    status: str
+    restaurant_id: str
+    items: list[CartLine]
+    total: int
+    address: str
+    eta_minutes: int

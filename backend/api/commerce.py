@@ -3,8 +3,17 @@ from sqlalchemy.orm import Session
 
 from backend.auth import current_user, get_db
 from backend.models import User
-from backend.schemas import Allergen, CartChange, CartOut, RestaurantOut, SearchOut
-from backend.services import cart, search
+from backend.schemas import (
+    Allergen,
+    CartChange,
+    CartOut,
+    OrderOut,
+    PlaceIn,
+    PreviewOut,
+    RestaurantOut,
+    SearchOut,
+)
+from backend.services import cart, orders, search
 
 router = APIRouter(prefix="/api")
 
@@ -45,3 +54,29 @@ def change_cart(
     data: CartChange, user: User = Depends(current_user), db: Session = Depends(get_db)
 ):
     return cart.change_cart(db, user, data.dish_id, data.quantity)
+
+
+@router.post("/orders/preview", response_model=PreviewOut)
+def preview(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return orders.preview_order(db, user)
+
+
+@router.post("/orders", response_model=OrderOut)
+def place(data: PlaceIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return orders.place_order(db, user, data.confirmation_id, data.confirm_large_order)
+
+
+# "latest" must stay above "{order_id}"
+@router.get("/orders/latest", response_model=OrderOut)
+def latest(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return orders.track_order(db, user)
+
+
+@router.get("/orders/{order_id}", response_model=OrderOut)
+def track(order_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return orders.track_order(db, user, order_id)
+
+
+@router.post("/orders/{order_id}/cancel", response_model=OrderOut)
+def cancel(order_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return orders.cancel_order(db, user, order_id)
