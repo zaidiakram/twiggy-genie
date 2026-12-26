@@ -78,9 +78,9 @@ Latest run on the live app, gemini-3.5-flash-lite, 30 intents:
 | Task success | 30/30 (100%) |
 | Constraint violations | 0 |
 | Avg tool calls per intent | 4.5 |
-| Avg latency per intent | 22.8 s |
-| Avg tokens per intent (input / output) | 5033 / 60 |
-| Avg cost per intent at list price | $0.00166 |
+| Avg latency per intent | 19.9 s |
+| Avg tokens per intent (input / output) | 5137 / 57 |
+| Avg cost per intent at list price | $0.00168 |
 
 For 4 intents (5, 15, 20, 29) the dataset has no matching food in that city, so success
 means saying so and ordering nothing.
@@ -104,6 +104,8 @@ from the search text. The run above includes that fix. LLM answers vary, so anot
 - Allergy, price and "yes" words typed in chat are read with simple English patterns.
 - The MCP library's DNS rebinding check is off: it protects local servers, and this one
   is public and needs a bearer token.
+- With several dishes in the cart, "make it two" may change a different dish than meant. The
+  preview shows the quantities before anything is ordered.
 - The free LLM tier has rate limits, so a reply can be slow or ask you to try again.
 
 ## Test login
