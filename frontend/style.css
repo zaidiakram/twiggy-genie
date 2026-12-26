@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f5f3; color: #222; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #fff; border-bottom: 1px solid #e5e2dd; }
+h1 { font-size: 20px; margin: 0; color: #c2410c; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+.card { background: #fff; border: 1px solid #e5e2dd; border-radius: 10px; padding: 16px; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 8px 14px; background: #c2410c; color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+button.plain { background: none; color: #c2410c; }
+input, select { font: inherit; width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
+label { display: block; margin-bottom: 10px; font-size: 14px; }
+fieldset { border: 1px solid #ddd; border-radius: 8px; margin: 0 0 10px; }
+fieldset label { display: inline-block; margin: 0 12px 4px 0; }
+fieldset input { width: auto; }
+#account { max-width: 420px; margin: 24px auto; }
+#account button { width: 100%; margin-top: 6px; }
+.error { color: #b91c1c; margin: 0; }
+#app { display: grid; grid-template-columns: 1fr 320px; gap: 16px; max-width: 1000px; margin: 16px auto; padding: 0 12px; }
+.chat { display: flex; flex-direction: column; gap: 10px; height: calc(100vh - 100px); }
+#messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 85%; padding: 8px 12px; border-radius: 10px; white-space: pre-wrap; background: #f1efec; align-self: flex-start; }
+.msg.user { align-self: flex-end; background: #c2410c; color: #fff; }
+.tool { font-size: 13px; color: #555; border-left: 3px solid #e5a679; padding-left: 8px; }
+.tool pre { white-space: pre-wrap; word-break: break-word; max-height: 160px; overflow: auto; }
+#composer { display: flex; gap: 8px; }
+aside { display: flex; flex-direction: column; gap: 16px; }
+.line { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; }
+.line button { padding: 2px 9px; }
+@media (max-width: 720px) {
+  #app { grid-template-columns: 1fr; }
+  .chat { height: 70vh; }
+}
