@@ -1,4 +1,4 @@
-# Twiggy Genie
+# [Twiggy Genie](https://twiggy-genie-six-sigma.vercel.app)
 
 Food ordering by chat. A commerce backend, a remote MCP server and a web app where
 the Genie agent finds food, fills the cart and orders only after you say yes.
@@ -110,7 +110,7 @@ from the search text. The run above includes that fix. LLM answers vary, so anot
 
 ## Test login
 
-Web app: https://twiggy-genie-six-sigma.vercel.app (demo account, test data only)
+Web app: [Twiggy Genie](https://twiggy-genie-six-sigma.vercel.app) (demo account, test data only)
 
 - Email: `twiggy.demo@example.com`
 - Password: `TwiggyDemo@2026`
