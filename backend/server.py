@@ -1,16 +1,28 @@
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.routing import Route
 
 from backend.api import account, commerce
 from backend.guardrails import GuardrailError
+from backend.mcp_server import mcp, mcp_endpoint
 
 # frontend folder: one level above backend/
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
-app = FastAPI(title="Twiggy Genie")
+
+# The MCP server needs this running while the app is up
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with mcp.session_manager.run():
+        yield
+
+
+app = FastAPI(title="Twiggy Genie", lifespan=lifespan)
+app.router.routes.append(Route("/mcp", endpoint=mcp_endpoint))
 app.include_router(account.router)
 app.include_router(commerce.router)
 
